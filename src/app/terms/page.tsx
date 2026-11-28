@@ -20,7 +20,7 @@ export default function TermsPage() {
             <strong>Last updated:</strong> November 14, 2026
           </p>
           <p className="text-gray-700 mb-6">
-            These terms govern use of the website of the Kerala Center of New Jersey (&quot;KCNJ&quot;), based in New
+            These terms govern use of the website of the Kerala Center of New Jersey (&quot;BST School&quot;), based in New
             Jersey, USA. By using the site you agree to these terms and to the{' '}
             <Link href="/privacy" className="text-blue-600 hover:underline">
               Privacy Policy
@@ -31,7 +31,7 @@ export default function TermsPage() {
           <section className="mb-8">
             <h2 className="text-2xl font-semibold text-gray-900 mb-4">1. The site</h2>
             <p className="text-gray-700">
-              The site publishes information about KCNJ, its events, and ways to take part. Event details, prices, and
+              The site publishes information about BST School, its events, and ways to take part. Event details, prices, and
               schedules can change. Registration does not guarantee a place if an organizer limits capacity or cancels
               the event.
             </p>
@@ -51,7 +51,7 @@ export default function TermsPage() {
             <div className="text-gray-700 space-y-3">
               <p>
                 Pages on this site may show third-party advertisements through Google AdSense. Those ads are sold and
-                delivered by Google and its advertising partners. KCNJ does not create the ads and is not the seller of
+                delivered by Google and its advertising partners. BST School does not create the ads and is not the seller of
                 the advertised products.
               </p>
               <p>
@@ -70,14 +70,14 @@ export default function TermsPage() {
             <h2 className="text-2xl font-semibold text-gray-900 mb-4">4. Payments, cancellation, and refunds</h2>
             <p className="text-gray-700">
               Paid registrations, memberships, and donations follow the terms shown at checkout. Refund rules for an
-              event are set by that event. Contact {CONTACT_EMAIL} for a billing question about a KCNJ event.
+              event are set by that event. Contact {CONTACT_EMAIL} for a billing question about a BST School event.
             </p>
           </section>
 
           <section className="mb-8">
             <h2 className="text-2xl font-semibold text-gray-900 mb-4">5. Acceptable use</h2>
             <p className="text-gray-700">
-              Do not misuse the site, attempt to break its security, or post unlawful or abusive content. At KCNJ
+              Do not misuse the site, attempt to break its security, or post unlawful or abusive content. At BST School
               events, follow the event rules, the venue&apos;s rules, and the law.
             </p>
           </section>
@@ -85,7 +85,7 @@ export default function TermsPage() {
           <section className="mb-8">
             <h2 className="text-2xl font-semibold text-gray-900 mb-4">6. Content</h2>
             <p className="text-gray-700">
-              Text, images, and marks on this site belong to KCNJ or its licensors. Do not copy them for another
+              Text, images, and marks on this site belong to BST School or its licensors. Do not copy them for another
               commercial site without written permission. Event listings and news may quote material that remains the
               property of its author.
             </p>
@@ -94,7 +94,7 @@ export default function TermsPage() {
           <section className="mb-8">
             <h2 className="text-2xl font-semibold text-gray-900 mb-4">7. Liability</h2>
             <p className="text-gray-700">
-              The site is provided as available. To the extent the law allows, KCNJ is not liable for indirect or
+              The site is provided as available. To the extent the law allows, BST School is not liable for indirect or
               consequential loss from use of the site, from third-party ads, or from an event change outside our control.
             </p>
           </section>
@@ -119,7 +119,7 @@ export default function TermsPage() {
             <h2 className="text-2xl font-semibold text-gray-900 mb-4">10. Contact</h2>
             <div className="bg-gray-50 p-4 rounded-lg text-gray-700">
               <p>
-                Kerala Center of New Jersey (KCNJ)
+                Kerala Center of New Jersey (BST School)
                 <br />
                 New Jersey, USA
                 <br />

@@ -4,7 +4,7 @@
  */
 
 const MOSC_BRAND = 'Malankara Orthodox Syrian Church';
-const APP_BRAND = 'KCNJ';
+const APP_BRAND = 'BST School';
 const ADMIN_BRAND = 'Admin';
 
 /** Known path segments → searchable labels (keywords for tab search / hover). */

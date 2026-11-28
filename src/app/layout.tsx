@@ -27,11 +27,22 @@ import { getSharedAdsensePublisherIdForMeta } from "@/lib/adsense/sharedPublishe
 /** Default tab / SEO titles; pages may override. BrowserTabTitle fills unique titles per route. */
 export const metadata: Metadata = {
   title: {
-    default: 'Home | KCNJ',
-    template: '%s | KCNJ',
+    default: 'Home | BST School',
+    template: '%s | BST School',
   },
-  description: 'Event management, ticketing, membership, and community website for KCNJ.',
-  applicationName: 'KCNJ',
+  description: 'Admissions, academics, campus life, news and events from BST School.',
+  applicationName: 'BST School',
+  openGraph: {
+    title: 'BST School',
+    description: 'Admissions, academics, campus life, news and events from BST School.',
+    siteName: 'BST School',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary',
+    title: 'BST School',
+    description: 'Admissions, academics, campus life, news and events from BST School.',
+  },
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },

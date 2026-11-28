@@ -101,10 +101,10 @@ const Footer = () => {
 
             {/* Column 1: Logo and Social Media */}
             <div className="footer-brand flex flex-col items-center text-center md:items-start md:text-left">
-              <Link href="/" className="inline-block mb-4 md:mb-6" title="KCNJ Home" aria-label="KCNJ Home">
+              <Link href="/" className="inline-block mb-4 md:mb-6" title="BST School Home" aria-label="BST School Home">
                 <Image
                   src="/images/KCNJ/logo_latest-transparent.png"
-                  alt="KCNJ — Kerala Center of New Jersey"
+                  alt="BST School"
                   width={320}
                   height={320}
                   priority
@@ -193,7 +193,7 @@ const Footer = () => {
                 <div className="flex items-start gap-3">
                   <MapPin size={18} className="footer-contact-icon text-blue-400 mt-0.5 flex-shrink-0" strokeWidth={2} />
                   <p className="footer-address text-gray-400 font-inter text-sm leading-relaxed text-left">
-                    <span className="block font-medium text-gray-300">KCNJ</span>
+                    <span className="block font-medium text-gray-300">BST School</span>
                     <span className="block">
                       Kerala Center of New Jersey
                     </span>
@@ -333,7 +333,7 @@ const Footer = () => {
         <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-6 md:py-8">
           <div className="flex flex-col justify-center items-center gap-1">
             <p className="text-gray-400 font-inter text-xs md:text-sm text-center leading-relaxed max-w-[28ch] md:max-w-none">
-              © 2026 KCNJ
+              © 2026 BST School
               <span className="block md:inline md:before:content-['·'] md:before:mx-1.5">
                 Kerala Center of New Jersey
               </span>

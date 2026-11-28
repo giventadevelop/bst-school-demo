@@ -108,14 +108,14 @@ export default function SponsorDetailsPage() {
 
   if (loading) {
     return (
-      <SchoolPageFrame eyebrow="KCNJ partners" title="Sponsor" crumbs={[{ label: 'Sponsors', href: '/sponsors' }, { label: 'Sponsor' }]}>
+      <SchoolPageFrame eyebrow="BST School partners" title="Sponsor" crumbs={[{ label: 'Sponsors', href: '/sponsors' }, { label: 'Sponsor' }]}>
         <p className="muted">Loading sponsor details…</p>
       </SchoolPageFrame>
     );
   }
   if (!sponsor) {
     return (
-      <SchoolPageFrame eyebrow="KCNJ partners" title="Sponsor" crumbs={[{ label: 'Sponsors', href: '/sponsors' }, { label: 'Sponsor' }]}>
+      <SchoolPageFrame eyebrow="BST School partners" title="Sponsor" crumbs={[{ label: 'Sponsors', href: '/sponsors' }, { label: 'Sponsor' }]}>
         <p className="muted">Sponsor not found.</p>
       </SchoolPageFrame>
     );
@@ -147,7 +147,7 @@ export default function SponsorDetailsPage() {
 
   return (
     <SchoolPageFrame
-      eyebrow="KCNJ partners"
+      eyebrow="BST School partners"
       title={sponsor.name}
       intro={
         sponsor.type

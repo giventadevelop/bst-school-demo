@@ -20,7 +20,7 @@ export default async function ProfilePage() {
         <div className="mh-events-hero-content">
           <div className="mh-events-hero-kicker">
             <span className="mh-dot" aria-hidden="true" />
-            <span>KCNJ account</span>
+            <span>BST School account</span>
           </div>
           <h1>Profile</h1>
           <p className="mh-events-hero-lede">

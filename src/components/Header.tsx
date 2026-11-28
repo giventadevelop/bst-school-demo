@@ -730,7 +730,7 @@ export default function Header({ hideMenuItems = false, variant = 'charity' }: H
   /** Homepage uses the hero logo panel — hide the header mark only on `/`. */
   const hideHeaderLogo = isHomePage;
   const headerLogoSrc = '/images/KCNJ/logo_latest-transparent.png';
-  const headerLogoAlt = 'KCNJ — Kerala Center of New Jersey';
+  const headerLogoAlt = 'BST School';
 
   // Frosted header when content scrolls under the sticky bar (homepage + all pages)
   useEffect(() => {

@@ -143,7 +143,7 @@ export default function SponsorsPage() {
 
   return (
     <SchoolPageFrame
-      eyebrow="KCNJ partners"
+      eyebrow="BST School partners"
       title="Our Sponsors"
       intro="Meet the organizations that support our community initiatives."
       crumbs={[{ label: 'Our Sponsors' }]}

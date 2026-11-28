@@ -20,8 +20,8 @@ export default function PrivacyPage() {
             <strong>Last updated:</strong> November 14, 2026
           </p>
           <p className="text-gray-700 mb-6">
-            This policy describes how the Kerala Center of New Jersey (&quot;KCNJ,&quot; &quot;we,&quot; &quot;us&quot;)
-            handles information on this website. KCNJ is based in New Jersey, USA. The site is operated with Giventa Inc.
+            This policy describes how the Kerala Center of New Jersey (&quot;BST School,&quot; &quot;we,&quot; &quot;us&quot;)
+            handles information on this website. BST School is based in New Jersey, USA. The site is operated with Giventa Inc.
           </p>
 
           <section className="mb-8">
@@ -135,7 +135,7 @@ export default function PrivacyPage() {
             <h2 className="text-2xl font-semibold text-gray-900 mb-4">7. Contact</h2>
             <div className="bg-gray-50 p-4 rounded-lg text-gray-700">
               <p>
-                Kerala Center of New Jersey (KCNJ)
+                Kerala Center of New Jersey (BST School)
                 <br />
                 New Jersey, USA
                 <br />

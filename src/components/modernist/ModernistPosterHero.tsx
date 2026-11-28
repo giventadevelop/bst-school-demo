@@ -124,7 +124,7 @@ function HeroSlideLayer({
       />
       <Image
         src={slide.url}
-        alt={slide.overlayTitle || 'KCNJ cultural hero'}
+        alt={slide.overlayTitle || 'BST School'}
         fill
         priority={priority}
         sizes="(min-width: 1024px) 74vw, 100vw"
@@ -494,10 +494,10 @@ export default function ModernistPosterHero() {
       <div className="mh-poster-hero-inner">
         <div className="mh-poster-hero-panels">
           <div className="mh-poster-hero-logo-panel">
-            <Link href="/" title="KCNJ Home" aria-label="KCNJ Home" className="mh-poster-hero-logo-link">
+            <Link href="/" title="BST School Home" aria-label="BST School Home" className="mh-poster-hero-logo-link">
               <Image
                 src={HERO_LOGO}
-                alt="KCNJ"
+                alt="BST School"
                 width={900}
                 height={900}
                 className="mh-poster-hero-logo-img"

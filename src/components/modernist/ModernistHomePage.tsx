@@ -921,7 +921,7 @@ export default function ModernistHomePage({
         </div>
         <div className="mh-about-copy">
           <p>
-            Kerala Center of New Jersey (KCNJ) is a vibrant,
+            Kerala Center of New Jersey (BST School) is a vibrant,
             community-driven organization based in New Jersey, USA, dedicated to reviving real
             Malayali culture, empowering the next generation through education, and offering a
             nostalgic sense of home to our community.
@@ -936,7 +936,7 @@ export default function ModernistHomePage({
               Legal name
             </p>
             <p className="mh-about-legal-name">
-              Kerala Center of New Jersey (KCNJ)
+              Kerala Center of New Jersey (BST School)
             </p>
             <p className="mh-about-legal-contact">
               New Jersey, USA ·{' '}
@@ -969,7 +969,7 @@ export default function ModernistHomePage({
               maxWidth: '60ch',
             }}
           >
-            The volunteers who keep KCNJ&apos;s cultural calendar and community work moving.
+            The volunteers who keep BST School&apos;s cultural calendar and community work moving.
           </p>
           {team.length === 0 ? (
             <p className="mh-empty">Team members will appear here when available.</p>
