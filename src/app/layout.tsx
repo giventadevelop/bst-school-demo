@@ -1,3 +1,4 @@
+import { clerkEnvironmentField } from '@/lib/clerkEnvironment';
 import type { Metadata } from "next";
 import { appFontClass } from "../components/school/schoolFonts";
 import "./globals.css";
@@ -322,6 +323,7 @@ export default async function RootLayout({
                       profileImageUrl: u?.imageUrl || '',
                       userRole: 'MEMBER',
                       userStatus: 'PENDING_APPROVAL',
+                      ...clerkEnvironmentField(),
                       createdAt: now,
                       updatedAt: now,
                     };
