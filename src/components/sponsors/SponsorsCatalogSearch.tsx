@@ -168,10 +168,6 @@ export default function SponsorsCatalogSearch({
             setOpen(true);
             runSuggestionSearch(next);
           }}
-          onFocus={() => {
-            setOpen(true);
-            if (inputValue.trim()) runSuggestionSearch(inputValue);
-          }}
           onKeyDown={(event) => {
             if (event.key === 'Escape') {
               event.preventDefault();
@@ -179,9 +175,10 @@ export default function SponsorsCatalogSearch({
               return;
             }
             if (event.key === 'ArrowDown') {
+              if (!inputValue.trim()) return;
               event.preventDefault();
               setOpen(true);
-              if (inputValue.trim()) runSuggestionSearch(inputValue);
+              runSuggestionSearch(inputValue);
               return;
             }
             if (event.key === 'Enter') {

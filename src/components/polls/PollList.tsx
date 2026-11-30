@@ -6,7 +6,7 @@ import type { EventPollDTO, EventPollOptionDTO } from '@/types';
 import { fetchEventPollsServer, fetchEventPollOptionsServer } from '@/lib/polls/pollServer';
 import { PollVotingCard } from './PollVotingCard';
 import PublicListSearchCombobox from '@/components/public/PublicListSearchCombobox';
-import { fetchPublicTypeahead } from '@/lib/publicTypeaheadSearch';
+import { fetchPublicSearchPage, fetchPublicTypeahead, PUBLIC_POLL_SEARCH_FIELDS } from '@/lib/publicTypeaheadSearch';
 import '@/styles/modernist-homepage.css';
 
 interface PollListProps {
@@ -41,8 +41,23 @@ export function PollList({ eventId, userId, onPollSelect }: PollListProps) {
           filters['eventId.equals'] = eventId;
         }
 
-        if (searchTerm) {
-          filters['title.contains'] = searchTerm;
+        if (searchTerm.trim()) {
+          const extraParams: Record<string, string> = {
+            'isActive.equals': 'true',
+            sort: 'createdAt,desc',
+          };
+          if (eventId != null) extraParams['eventId.equals'] = String(eventId);
+          const pageResult = await fetchPublicSearchPage<EventPollDTO>({
+            resource: 'event-polls',
+            query: searchTerm.trim(),
+            containsFields: PUBLIC_POLL_SEARCH_FIELDS,
+            extraParams,
+            page: currentPage,
+            size: pageSize,
+          });
+          setPolls(pageResult.items);
+          setTotalCount(pageResult.totalCount);
+          return;
         }
 
         const result = await fetchEventPollsServer(filters);
@@ -189,7 +204,7 @@ export function PollList({ eventId, userId, onPollSelect }: PollListProps) {
               onCommit={commitSearch}
               onInputChange={setSearchInput}
               inputId="pollSearchTitle"
-              placeholder="Enter poll title..."
+              placeholder="Search by title, description, or id"
               searchRemote={(query) => {
                 const extraParams: Record<string, string> = {
                   'isActive.equals': 'true',
@@ -201,7 +216,7 @@ export function PollList({ eventId, userId, onPollSelect }: PollListProps) {
                 return fetchPublicTypeahead<EventPollDTO & Record<string, unknown>>({
                   resource: 'event-polls',
                   query,
-                  containsFields: ['title', 'description'],
+                  containsFields: PUBLIC_POLL_SEARCH_FIELDS,
                   extraParams,
                 });
               }}

@@ -547,14 +547,9 @@ function YearCombobox({
 
   const filteredYears = React.useMemo(() => {
     const query = inputValue.trim();
-    if (!query) return dropdownYears;
-    // Input holding the current selection is display state, not a search query —
-    // filtering by it would hide every other year on reopen.
-    if (isOlderYearSelected && selectedYear != null && query === String(selectedYear)) {
-      return dropdownYears;
-    }
+    if (!query) return [];
     return dropdownYears.filter((year) => String(year).includes(query));
-  }, [dropdownYears, inputValue, isOlderYearSelected, selectedYear]);
+  }, [dropdownYears, inputValue]);
 
   const applyYear = (year: number | null) => {
     setOpen(false);
@@ -570,8 +565,9 @@ function YearCombobox({
   };
 
   const handleInputChange = (value: string) => {
-    setInputValue(value.replace(/[^\d]/g, '').slice(0, 4));
-    setOpen(true);
+    const next = value.replace(/[^\d]/g, '').slice(0, 4);
+    setInputValue(next);
+    setOpen(next.length > 0);
   };
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
@@ -607,7 +603,6 @@ function YearCombobox({
           placeholder="More years…"
           value={inputValue}
           onChange={(e) => handleInputChange(e.target.value)}
-          onFocus={() => setOpen(true)}
           onKeyDown={handleKeyDown}
           className={`w-full rounded-md border-2 py-1.5 pl-9 pr-8 text-xs font-semibold text-syro-blue bg-white focus:outline-none focus:ring-2 focus:ring-syro-blue/30 ${
             comboboxActive ? 'border-syro-red bg-red-50' : 'border-syro-gold/40'
@@ -626,7 +621,7 @@ function YearCombobox({
           />
         ) : null}
       </label>
-      {open ? (
+      {open && inputValue.trim() ? (
         <ul
           id={`${listId}-listbox`}
           role="listbox"
@@ -720,14 +715,9 @@ function CategoryCombobox({
 
   const filteredCategories = React.useMemo(() => {
     const query = normalizeCategoryLabel(inputValue);
-    if (!query) return sortedCategories.slice(0, MAX_DROPDOWN_CATEGORIES);
-    // Input holding the current selection is display state, not a search query —
-    // filtering by it would hide every other category on reopen.
-    if (selectedCategory && normalizeCategoryLabel(selectedCategory.displayName) === query) {
-      return sortedCategories.slice(0, MAX_DROPDOWN_CATEGORIES);
-    }
+    if (!query) return [];
     return sortedCategories.filter((cat) => normalizeCategoryLabel(cat.displayName).includes(query));
-  }, [sortedCategories, inputValue, selectedCategory]);
+  }, [sortedCategories, inputValue]);
 
   const applyCategory = (categoryId: number | null) => {
     setOpen(false);
@@ -772,10 +762,10 @@ function CategoryCombobox({
           placeholder="More categories…"
           value={inputValue}
           onChange={(e) => {
-            setInputValue(e.target.value);
-            setOpen(true);
+            const next = e.target.value;
+            setInputValue(next);
+            setOpen(next.trim().length > 0);
           }}
-          onFocus={() => setOpen(true)}
           onKeyDown={handleKeyDown}
           className={`w-full rounded-md border-2 py-1.5 pl-9 pr-8 text-xs font-semibold text-syro-blue bg-white focus:outline-none focus:ring-2 focus:ring-syro-blue/30 ${
             comboboxActive ? 'border-syro-blue bg-blue-50' : 'border-syro-gold/40'
@@ -794,7 +784,7 @@ function CategoryCombobox({
           />
         ) : null}
       </label>
-      {open ? (
+      {open && inputValue.trim() ? (
         <ul
           id={`${listId}-listbox`}
           role="listbox"

@@ -97,7 +97,7 @@ export function GallerySearch({
                 },
               })
             }
-            getSearchFields={(a) => [a.searchText, a.title, a.description, a.id]}
+            getSearchFields={(a) => [a.searchText, a.title, a.description, a.eventLocation, a.id]}
             getCommitValue={(a) => a.title || ''}
             formatPrimary={(a) => a.title || 'Untitled album'}
             formatSecondary={(a) =>
@@ -126,7 +126,7 @@ export function GallerySearch({
                 },
               })
             }
-            getSearchFields={(ev) => [ev.searchText, ev.title, ev.caption, ev.description, ev.id]}
+            getSearchFields={(ev) => [ev.searchText, ev.title, ev.caption, ev.description, ev.location, ev.id]}
             getCommitValue={(ev) => ev.title || ''}
             formatPrimary={(ev) => ev.title || 'Untitled event'}
             formatSecondary={(ev) =>

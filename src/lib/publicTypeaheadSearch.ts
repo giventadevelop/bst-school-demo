@@ -44,6 +44,9 @@ export const SCHOOL_HIGHLIGHT_SEARCH_FIELDS = ['personName', 'subtitle', 'academ
 /** Departments, facilities and activities. */
 export const SCHOOL_NAMED_SEARCH_FIELDS = ['name', 'summary', 'body', 'slug', 'activityKind'] as const;
 
+/** Public polls. Numeric id is a separate `id.equals` job. */
+export const PUBLIC_POLL_SEARCH_FIELDS = ['title', 'description'] as const;
+
 /** Lowercase, hyphens to spaces, collapse whitespace. Tokens are words of length >= 2. */
 export function normalizePublicSearchQuery(raw: string): { phrase: string; tokens: string[] } {
   const phrase = raw
@@ -144,6 +147,30 @@ async function fetchProxyJob<T>(
   };
 }
 
+function recordField(item: unknown, field: string): string {
+  if (!item || typeof item !== 'object') return '';
+  const value = (item as Record<string, unknown>)[field];
+  return value == null ? '' : String(value);
+}
+
+/**
+ * Drop a field job when the backend accepted `.contains` but returned rows
+ * that do not contain the query. Those criteria are ignored and would flood
+ * the menu and the list with the unfiltered page.
+ */
+function keepFieldMatches<T>(
+  result: { items: T[]; totalCount: number },
+  field: string,
+  query: string,
+): { items: T[]; totalCount: number } {
+  if (result.items.length === 0) return result;
+  const matched = result.items.filter((item) =>
+    matchesPublicSearchFields([recordField(item, field)], query),
+  );
+  if (matched.length !== result.items.length) return { items: [], totalCount: 0 };
+  return result;
+}
+
 function buildParallelJobs<T extends { id?: number | string | null }>(options: {
   resource: string;
   query: string;
@@ -166,7 +193,11 @@ function buildParallelJobs<T extends { id?: number | string | null }>(options: {
     for (const field of options.containsFields) {
       const params = new URLSearchParams(base);
       applyContainsTokens(params, field, raw);
-      jobs.push(fetchProxyJob<T>(options.resource, params, options.signal));
+      jobs.push(
+        fetchProxyJob<T>(options.resource, params, options.signal).then((result) =>
+          keepFieldMatches(result, field, raw),
+        ),
+      );
     }
   }
 

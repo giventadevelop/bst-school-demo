@@ -133,13 +133,14 @@ export default function AdminListSearchCombobox<T extends AdminListSearchItem>({
     (term: string) => {
       const trimmed = term.trim();
       const pool = mergeItems(items, cachedItems, keyFn);
-      const localMatches = filterLocally(pool, trimmed, getSearchFields);
-      setSuggestions(localMatches);
-
       if (!trimmed) {
-        setSuggestions(pool.slice(0, SUGGESTION_LIMIT));
+        setSuggestions([]);
+        setOpen(false);
         return;
       }
+
+      const localMatches = filterLocally(pool, trimmed, getSearchFields);
+      setSuggestions(localMatches);
 
       if (!searchRemote) return;
 
@@ -179,8 +180,8 @@ export default function AdminListSearchCombobox<T extends AdminListSearchItem>({
     setInputValue('');
     onInputChange?.('');
     onCommit('');
-    setSuggestions(mergeItems(items, cachedItems, keyFn).slice(0, SUGGESTION_LIMIT));
-    setOpen(true);
+    setSuggestions([]);
+    setOpen(false);
   };
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
@@ -190,6 +191,7 @@ export default function AdminListSearchCombobox<T extends AdminListSearchItem>({
       return;
     }
     if (event.key === 'ArrowDown') {
+      if (!inputValue.trim()) return;
       event.preventDefault();
       setOpen(true);
       if (suggestions.length === 0) runSearch(inputValue);
@@ -231,10 +233,6 @@ export default function AdminListSearchCombobox<T extends AdminListSearchItem>({
             setOpen(true);
             runSearch(next);
           }}
-          onFocus={() => {
-            setOpen(true);
-            runSearch(inputValue);
-          }}
           onKeyDown={handleKeyDown}
           className={inputClassName}
         />
@@ -252,7 +250,7 @@ export default function AdminListSearchCombobox<T extends AdminListSearchItem>({
         ) : null}
       </div>
 
-      {open ? (
+      {open && inputValue.trim() ? (
         <ul
           id={listboxId}
           role="listbox"
@@ -262,9 +260,7 @@ export default function AdminListSearchCombobox<T extends AdminListSearchItem>({
             <li className="px-4 py-3 text-sm text-gray-500">Searching...</li>
           ) : suggestions.length === 0 ? (
             <li className="px-4 py-3 text-sm text-gray-500">
-              {inputValue.trim()
-                ? 'No matches. Press Enter to filter by this text.'
-                : 'Start typing to see suggestions'}
+              No matches. Press Enter to filter by this text.
             </li>
           ) : (
             suggestions.map((item) => {
