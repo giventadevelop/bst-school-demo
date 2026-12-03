@@ -2,6 +2,7 @@ import { clerkEnvironmentField } from '@/lib/clerkEnvironment';
 import type { Metadata } from "next";
 import { appFontClass } from "../components/school/schoolFonts";
 import "./globals.css";
+import "@/styles/public-flow.css";
 import "../styles/school-ds.css";
 import { ClerkProvider } from "@clerk/nextjs";
 import TrpcProvider from "@/lib/trpc/Provider";

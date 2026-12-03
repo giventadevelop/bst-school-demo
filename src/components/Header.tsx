@@ -671,6 +671,7 @@ export default function Header({ hideMenuItems = false, variant = 'charity' }: H
       showProfileAffiliations ||
       showProfileProjects ||
       showProfileFamily);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isSigningOut, setIsSigningOut] = useState(false);
   const [openMobileDropdowns, setOpenMobileDropdowns] = useState<Record<string, boolean>>({});
   const [headerScrolled, setHeaderScrolled] = useState(false);

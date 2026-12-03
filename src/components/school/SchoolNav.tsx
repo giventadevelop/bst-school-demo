@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { useAuth } from '@clerk/nextjs';
 
 type NavItem = { href: string; label: string; items?: NavItem[] };
 type NavGroup = { label: string; href?: string; items?: NavItem[] };
@@ -117,6 +118,20 @@ function itemActive(pathname: string, item: NavItem) {
   return isActive(pathname, item.href) || !!item.items?.some((child) => isActive(pathname, child.href));
 }
 
+// The root layout renders without ClerkProvider when no publishable key is set; useAuth would throw there.
+const CLERK_ENABLED = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
+
+/** Signed-in visitors go to their account; the account pages carry the profile, admin menu and sign-out. */
+function AccountLink({ className }: { className: string }) {
+  const { isLoaded, isSignedIn } = useAuth();
+  const signedIn = isLoaded && isSignedIn;
+  return (
+    <Link href={signedIn ? '/profile' : '/sign-in'} className={className}>
+      {signedIn ? 'My account' : 'Sign in'}
+    </Link>
+  );
+}
+
 export default function SchoolNav({
   schoolName,
   phone,
@@ -153,9 +168,7 @@ export default function SchoolNav({
         <div className="wrap flex flex-wrap justify-end gap-x-6 gap-y-1">
           {phone && <a href={`tel:${phone.replace(/\s+/g, '')}`}>{phone}</a>}
           {email && <a href={`mailto:${email}`}>{email}</a>}
-          <Link href="/sign-in" className="font-semibold">
-            Sign in
-          </Link>
+          {CLERK_ENABLED ? <AccountLink className="font-semibold" /> : <Link href="/sign-in" className="font-semibold">Sign in</Link>}
         </div>
       </div>
 
@@ -304,9 +317,13 @@ export default function SchoolNav({
           <Link href="/admissions" className="btn btn-primary btn-block mt-5">
             Admissions <span aria-hidden="true">→</span>
           </Link>
-          <Link href="/sign-in" className="btn btn-outline btn-block mt-3">
-            Sign in
-          </Link>
+          {CLERK_ENABLED ? (
+            <AccountLink className="btn btn-outline btn-block mt-3" />
+          ) : (
+            <Link href="/sign-in" className="btn btn-outline btn-block mt-3">
+              Sign in
+            </Link>
+          )}
         </nav>
       )}
     </header>

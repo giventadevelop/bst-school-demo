@@ -81,6 +81,7 @@ export default function Header({ hideMenuItems = false, variant = 'charity' }: H
   const pathname = usePathname();
   const { userId } = useAuth();
   const { showTeamSection, loading: settingsLoading, settings } = useTenantSettings();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [openMobileDropdowns, setOpenMobileDropdowns] = useState<Record<string, boolean>>({});
 
   // Check admin status

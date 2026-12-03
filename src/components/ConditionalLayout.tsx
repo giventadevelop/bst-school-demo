@@ -128,7 +128,7 @@ export default function ConditionalLayout({ children, header, footer, schoolHead
         {isEventFlow ? (
           <div className="school-theme theme-a site">
             <EventFlowBanner />
-            <div className="wrap py-12 sm:py-16">{children}</div>
+            <div className="wrap py-12 sm:py-16 mh-flow-page">{children}</div>
           </div>
         ) : (
           children
