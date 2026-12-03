@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { SchoolPageJump } from '@/components/school/SchoolPageJump';
 import { schoolListTargetHref, type SchoolListTarget } from '@/components/school/listQuery';
+import { PUBLIC_RIBBON_IMAGE } from '@/lib/publicRibbonImage';
 
 export { schoolListHref, type SchoolListTarget } from '@/components/school/listQuery';
 
@@ -35,7 +36,11 @@ export function PageBanner({
   return (
     <header className="pagehead c-blue">
       <div className="edge" aria-hidden="true" />
-      <div className="pagehead-photo" aria-hidden="true" />
+      <div
+        className="pagehead-photo"
+        aria-hidden="true"
+        style={{ backgroundImage: `url("${PUBLIC_RIBBON_IMAGE}")` }}
+      />
       <svg className="pagehead-wave" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <path fill="currentColor" d="M0 34c180 22 320-20 520-8 210 12 340 28 520 8 160-18 280-6 400 6v16H0Z" />
       </svg>

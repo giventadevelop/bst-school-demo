@@ -50,7 +50,7 @@
 .school-theme .pagehead-copy{ max-width:40rem; }
 .school-theme .pagehead .h2.pagehead-title{ color:#16325c; font-family:Georgia,'Times New Roman',serif; font-weight:700; font-size:clamp(36px,4.6cqw,56px); line-height:1.05; letter-spacing:-.02em; text-wrap:balance; }
 .school-theme .pagehead .lead{ margin-top:16px; max-width:38rem; }
-.school-theme .pagehead-photo{ position:absolute; top:4px; right:0; bottom:0; width:min(58%,760px); background:url("/images/school-banner-ribbon/school-banner-ribobn%20image.webp") right center/cover no-repeat; opacity:.42; pointer-events:none; -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 38%); mask-image:linear-gradient(90deg,transparent 0%,#000 38%); }
+.school-theme .pagehead-photo{ position:absolute; top:4px; right:0; bottom:0; width:min(58%,760px); background-position:right center; background-size:cover; background-repeat:no-repeat; /* image: PUBLIC_RIBBON_IMAGE in src/lib/publicRibbonImage.ts */ opacity:.42; pointer-events:none; -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 38%); mask-image:linear-gradient(90deg,transparent 0%,#000 38%); }
 .school-theme .pagehead-photo::after{ content:""; position:absolute; inset:0; background:linear-gradient(90deg,#e8f2fa 0%,rgba(232,242,250,.72) 34%,rgba(232,242,250,.28) 100%); }
 .school-theme .pagehead-wave{ position:absolute; z-index:1; left:0; right:0; bottom:0; width:100%; height:42px; color:#d7e8f6; pointer-events:none; }
 .school-theme .crumbs{ display:flex; width:fit-content; max-width:100%; margin:0 0 22px; padding:4px 6px; background:#fff; border:1px solid rgba(22,50,92,.08); border-radius:999px; box-shadow:0 1px 2px rgba(22,50,92,.05); }
@@ -183,6 +183,25 @@
 .school-theme .input[aria-invalid="true"]{ border:2px solid var(--red); }
 .school-theme .input:disabled{ background:#EEE; color:#6B6B6B; border-color:#CCC; }
 .school-theme .err{ margin:0; font:500 13px/18px var(--font); color:var(--red-700); }
+/* Form result banner: tinted ground, thick left rule, icon, bold heading. Red for errors (role=alert), green for success. */
+.school-theme .form-msg{ display:flex; align-items:flex-start; gap:12px; padding:14px 16px; border-left:6px solid currentColor; border-radius:4px; font:400 15px/22px var(--font); }
+.school-theme .form-msg p{ margin:2px 0 0; color:var(--ink); font-weight:500; }
+.school-theme .form-msg-title{ display:block; font:700 13px/18px var(--font); letter-spacing:.04em; text-transform:uppercase; }
+.school-theme .form-msg-icon{ flex-shrink:0; width:26px; height:26px; }
+.school-theme .form-msg--err{ color:var(--red-700); background:var(--red-50); border-left-color:var(--red); }
+.school-theme .form-msg--ok{ color:var(--green-600); background:var(--green-50); border-left-color:var(--green); }
+/* Leading icon inside an input (email, phone). */
+.school-theme .input-icon{ position:relative; display:block; }
+.school-theme .input-icon > svg{ position:absolute; left:14px; top:50%; width:20px; height:20px; transform:translateY(-50%); color:var(--muted); pointer-events:none; transition:color .15s; }
+.school-theme .input-icon > .input{ padding-left:46px; }
+.school-theme .input-icon:focus-within > svg{ color:var(--blue); }
+/* Large consent checkbox; the whole label toggles it. */
+.school-theme .check-lg{ display:flex; align-items:center; gap:14px; font:500 15px/22px var(--font); color:var(--ink); cursor:pointer; }
+.school-theme .check-lg input{ flex-shrink:0; width:28px; height:28px; min-width:28px; margin:0; accent-color:var(--red); cursor:pointer; }
+.school-theme .check-lg input:focus-visible{ outline:3px solid var(--focus); outline-offset:2px; }
+.school-theme .btn .btn-icon{ width:18px; height:18px; flex-shrink:0; }
+.school-theme .spin{ animation:sch-spin .9s linear infinite; }
+@keyframes sch-spin{ to{ transform:rotate(360deg); } }
 .school-theme .seg{ display:inline-flex; border:1px solid rgba(30,30,30,.45); border-radius:4px; overflow:hidden; }
 .school-theme .seg label{ position:relative; padding:11px 16px; font:500 15px/20px var(--font); cursor:pointer; }
 .school-theme .seg input{ position:absolute; opacity:0; inset:0; }

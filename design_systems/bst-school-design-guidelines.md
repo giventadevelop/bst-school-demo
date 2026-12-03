@@ -274,7 +274,7 @@ One primary action per cluster. A sun button and a navy button may sit together.
 
 **Kicker** (`.kicker`). Uppercase label with a 28×4px bar before the words: red, gold, green in equal thirds. 16px below the bar before the heading. On dark bands use `.kicker.light` or `.on-dark .kicker` so the words are white. The bar stays tricolour. Do not recolour the bar per section.
 
-**Page banner.** `PageBanner` (`.pagehead.c-blue`), the header directly under `#school-main`. Ground is a pale wash, `#f7fbfe` into `#e8f2fa`. The 4px `.edge` stays the tricolour signature. Copy sits in `.pagehead-copy` (max 40rem) on the left. Order is fixed: breadcrumb, `.kicker`, `.h2.pagehead-title`, optional `.lead`. The kicker is unchanged: the section label, such as “From the principal’s desk”, keeps the tricolour tick. The title is Georgia, navy `#16325c`, heavier than a section `.h2`, and it is still not `.h1`. `.pagehead-photo` is the campus photograph (`/images/school-banner-ribbon/school-banner-ribobn image.webp`), covered on the right, masked so it fades into the wash, and held near 42% opacity. Under 768px it occupies only the right half, so the title stays clear of the building. A pale wave (`.pagehead-wave`) runs along the bottom. It is decorative, `aria-hidden`, and still. No line drawings sit on the photograph.
+**Page banner.** `PageBanner` (`.pagehead.c-blue`), the header directly under `#school-main`. Ground is a pale wash, `#f7fbfe` into `#e8f2fa`. The 4px `.edge` stays the tricolour signature. Copy sits in `.pagehead-copy` (max 40rem) on the left. Order is fixed: breadcrumb, `.kicker`, `.h2.pagehead-title`, optional `.lead`. The kicker is unchanged: the section label, such as “From the principal’s desk”, keeps the tricolour tick. The title is Georgia, navy `#16325c`, heavier than a section `.h2`, and it is still not `.h1`. `.pagehead-photo` is the campus photograph. Its path is one constant, `PUBLIC_RIBBON_IMAGE` in `src/lib/publicRibbonImage.ts` (now `/images/school-banner-ribbon/public_ribbon.webp`), and `PageBanner` sets it inline, so every inner page (About, Contact, Events, Gallery, Calendar, Sponsors, Team, staff, news and the rest) shows the same banner. Events always uses it, never an event poster. Pick a photo without the school logo, so the header logo is not repeated. The photo is covered on the right, masked so it fades into the wash, and held near 42% opacity. Under 768px it occupies only the right half, so the title stays clear of the building. A pale wave (`.pagehead-wave`) runs along the bottom. It is decorative, `aria-hidden`, and still. No line drawings sit on the photograph.
 
 **Section heading.** `SectionHeading`: kicker plus `.h2`, optional `TextLink` aligned to the bottom of the row.
 
@@ -315,6 +315,12 @@ Stack with `.field`: label (500 14px) then control, 6px gap.
 `.input`: white, min-height 48px, 4px radius, border `rgba(30,30,30,.45)`, 16px type. Hover goes to ink. Focus drops the browser outline and uses a blue border plus a 3px blue glow. Invalid is a 2px red border. Disabled is `#EEE` on `#CCC`. Placeholder is 55% ink. Error copy is `.err`: 500 13px, `--red-700`.
 
 `.seg` is a joined pair or set of choices, 4px outer radius. The checked label fills green with white type. `.radio` is a 20px control, `accent-color` red, row min-height 44px.
+
+`.input-icon` wraps an `.input` to add a 20px leading lucide icon (muted, blue on focus), as on the contact form's email and phone fields.
+
+`.check-lg` is a 28px consent checkbox, `accent-color` red, inside its `<label>` so the text toggles it.
+
+A form result is `.form-msg`: tinted ground, 6px left rule, a 26px lucide icon, an uppercase bold `.form-msg-title`, then the sentence. `.form-msg--err` is red (`--red-50` ground, `--red` rule, `--red-700` text, `role="alert"`, title “Please check the form”). `.form-msg--ok` is green (`--green-50`, `--green`, `--green-600`, `role="status"`, title “Message sent”). A submit button carries a `.btn-icon` (Send) that swaps to a `Loader2.spin` while sending.
 
 Do not restyle inputs with Tailwind rings. The focus treatment above is the system.
 
