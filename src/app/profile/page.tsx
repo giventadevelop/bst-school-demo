@@ -1,8 +1,7 @@
 import { auth } from '@clerk/nextjs/server';
 import { redirect } from 'next/navigation';
 import ProfilePageWithLoading from '@/components/ProfilePageWithLoading';
-import SubpageHomeDesignBackground from '@/components/SubpageHomeDesignBackground';
-import PageHeaderRibbonMedia from '@/components/PageHeaderRibbonMedia';
+import { Container, PageBanner } from '@/components/school/ui';
 
 export default async function ProfilePage() {
   const { userId } = await auth();
@@ -12,24 +11,15 @@ export default async function ProfilePage() {
 
   return (
     <>
-      <SubpageHomeDesignBackground bodyClass="profile-page-background" />
-
-      <section className="mh-events-hero" aria-label="Profile">
-        <PageHeaderRibbonMedia />
-        <div className="mh-events-hero-scrim" aria-hidden="true" />
-        <div className="mh-events-hero-content">
-          <div className="mh-events-hero-kicker">
-            <span className="mh-dot" aria-hidden="true" />
-            <span>BST School account</span>
-          </div>
-          <h1>Profile</h1>
-          <p className="mh-events-hero-lede">
-            Manage your account information and preferences.
-          </p>
-        </div>
-      </section>
-
-      <ProfilePageWithLoading initialUserId={userId} homepageDesign hidePageHeader />
+      <PageBanner
+        eyebrow="BST School account"
+        title="Profile"
+        intro="Manage your account information and preferences."
+        crumbs={[{ label: 'Profile' }]}
+      />
+      <Container className="py-12 sm:py-16">
+        <ProfilePageWithLoading initialUserId={userId} hidePageHeader />
+      </Container>
     </>
   );
 }

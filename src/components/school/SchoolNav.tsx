@@ -3,7 +3,8 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { useAuth } from '@clerk/nextjs';
+import { useAuth, useClerk } from '@clerk/nextjs';
+import { getAuthPrimaryHost, isSatelliteHostname } from '@/lib/clerkSatellite';
 
 type NavItem = { href: string; label: string; items?: NavItem[] };
 type NavGroup = { label: string; href?: string; items?: NavItem[] };
@@ -124,11 +125,44 @@ const CLERK_ENABLED = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
 /** Signed-in visitors go to their account; the account pages carry the profile, admin menu and sign-out. */
 function AccountLink({ className }: { className: string }) {
   const { isLoaded, isSignedIn } = useAuth();
+  const { signOut } = useClerk();
+  const [signingOut, setSigningOut] = useState(false);
   const signedIn = isLoaded && isSignedIn;
+
+  if (!signedIn) {
+    return (
+      <Link href="/sign-in" className={className}>
+        Sign in
+      </Link>
+    );
+  }
+
+  // Same flow as the application Header: a satellite signs out through the primary domain.
+  const handleSignOut = async () => {
+    setSigningOut(true);
+    localStorage.setItem('clerk_signout_broadcast', Date.now().toString());
+    if (isSatelliteHostname(window.location.hostname)) {
+      const returnUrl = encodeURIComponent(window.location.origin);
+      window.location.href = `https://${getAuthPrimaryHost()}/auth/signout-redirect?redirect_url=${returnUrl}`;
+      return;
+    }
+    try {
+      await signOut();
+      window.location.href = '/';
+    } catch {
+      setSigningOut(false);
+    }
+  };
+
   return (
-    <Link href={signedIn ? '/profile' : '/sign-in'} className={className}>
-      {signedIn ? 'My account' : 'Sign in'}
-    </Link>
+    <>
+      <Link href="/profile" className={className}>
+        My account
+      </Link>
+      <button type="button" onClick={handleSignOut} disabled={signingOut} className={className}>
+        {signingOut ? 'Signing out…' : 'Sign out'}
+      </button>
+    </>
   );
 }
 

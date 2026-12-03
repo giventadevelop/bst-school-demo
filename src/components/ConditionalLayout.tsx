@@ -115,7 +115,11 @@ export default function ConditionalLayout({ children, header, footer, schoolHead
   );
 
   const pathnameValue = pathname ?? '';
-  const schoolChrome = !isAccountRoute && usesSchoolChrome(pathnameValue);
+  // Only the admin area keeps the application header/footer; profile, settings and the other
+  // account pages wear the school header, footer and theme like the rest of the site.
+  const isAdminRoute = pathnameValue === '/admin' || pathnameValue.startsWith('/admin/');
+  const isSchoolAccountRoute = isAccountRoute && !isAdminRoute;
+  const schoolChrome = isSchoolAccountRoute || (!isAccountRoute && usesSchoolChrome(pathnameValue));
   const isEventFlow = /^\/events\/[^/]+\/.+/.test(pathnameValue);
 
   // Every other route: page content between a header and a footer.
@@ -123,18 +127,20 @@ export default function ConditionalLayout({ children, header, footer, schoolHead
   return (
     <>
       {!schoolChrome && <PublicOrganicDesignBody />}
-      {isAccountRoute ? header : schoolHeader}
+      {isAdminRoute ? header : schoolHeader}
       <div className="flex-1 flex flex-col">
         {isEventFlow ? (
           <div className="school-theme theme-a site">
             <EventFlowBanner />
             <div className="wrap py-12 sm:py-16 mh-flow-page">{children}</div>
           </div>
+        ) : isSchoolAccountRoute ? (
+          <div className="school-theme theme-a site flex-1">{children}</div>
         ) : (
           children
         )}
       </div>
-      {isAccountRoute ? footer : schoolFooter}
+      {isAdminRoute ? footer : schoolFooter}
     </>
   );
 }
