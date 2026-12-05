@@ -3,6 +3,7 @@ import { searchSchoolPage } from '@/lib/school/schoolPublic';
 import { PUBLIC_EVENT_SEARCH_FIELDS } from '@/lib/publicTypeaheadSearch';
 import { SchoolListSearch } from '@/components/school/SchoolListSearch';
 import { Container, DateBadge, EmptyState, PageBanner, SchoolPager, SCHOOL_PAGE_SIZE, colourAt, readPageParam, readQueryParam } from '@/components/school/ui';
+import { eventListFilters, todayInTimezone } from '@adwiise/site-features/events';
 
 export const metadata = { title: 'Events' };
 
@@ -36,11 +37,11 @@ export default async function SchoolEventsPage({
   const upcomingPage = readPageParam(params?.upcoming);
   const pastPage = readPageParam(params?.past);
   const query = readQueryParam(params?.q);
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayInTimezone(); // site-local date, see @adwiise/site-features/events
   const [upcoming, past] = await Promise.all([
     searchSchoolPage<EventRow>(
       'event-details',
-      { sort: 'startDate,asc', 'startDate.greaterThanOrEqual': today },
+      eventListFilters({ view: 'upcoming', today }),
       query,
       PUBLIC_EVENT_SEARCH_FIELDS,
       upcomingPage,
@@ -48,7 +49,7 @@ export default async function SchoolEventsPage({
     ),
     searchSchoolPage<EventRow>(
       'event-details',
-      { sort: 'startDate,desc', 'startDate.lessThan': today },
+      eventListFilters({ view: 'past', today }),
       query,
       PUBLIC_EVENT_SEARCH_FIELDS,
       pastPage,
