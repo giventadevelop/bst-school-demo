@@ -11,6 +11,11 @@ import { isDonationBasedEvent, isTicketedFundraiserEvent } from '@/lib/donation/
 import { resolveBuyTicketsTarget, resolveRegisterTarget } from '@/lib/eventcube/utils';
 import EventCardResultsPanel from '@/components/competitions/EventCardResultsPanel';
 import { Container, EmptyState, PageBanner, colourAt } from '@/components/school/ui';
+import { EventAgenda } from '@adwiise/site-features/event-agenda';
+import SiteFeaturesUI from '@/components/site-features/SiteFeaturesUI';
+import { loadEventAgendaAction } from '@/lib/site-features/eventAgendaActions';
+import '@adwiise/site-features/styles.css';
+import '@/styles/site-features-theme.css';
 
 function formatTime(time?: string) {
   if (!time) return '';
@@ -479,6 +484,9 @@ useEffect(() => {
             </div>
           </section>
         )}
+
+        {/* Agenda flyer and event-day program: @adwiise/site-features/event-agenda */}
+        <SiteFeaturesUI><EventAgenda eventId={Number(eventId)} eventStartDate={event.startDate} load={loadEventAgendaAction} /></SiteFeaturesUI>
 
         {contacts.length > 0 && (
           <section className="mb-10">
