@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from 'react';
 import { AlertCircle, CheckCircle2, Loader2, Mail, Phone, Send } from 'lucide-react';
-import { buildContactFormPayload } from '@/lib/contactForm';
+import { firstContactFormError, submitContactForm, validateContactForm } from '@adwiise/site-features/contact-form';
 
 type Status = 'idle' | 'sending' | 'sent' | 'failed';
 
@@ -15,38 +15,32 @@ export default function SchoolContactForm() {
     if (status === 'sending') return;
     const form = event.currentTarget;
     const data = new FormData(form);
-    const name = String(data.get('name') || '').trim();
-    const email = String(data.get('email') || '').trim();
-    const phone = String(data.get('phone') || '').trim();
-    const subject = String(data.get('subject') || '').trim();
-    const message = String(data.get('message') || '').trim();
-
-    if (!data.get('consent')) {
+    const values = {
+      name: String(data.get('name') || ''),
+      email: String(data.get('email') || ''),
+      phone: String(data.get('phone') || ''),
+      subject: String(data.get('subject') || ''),
+      message: String(data.get('message') || ''),
+      consent: Boolean(data.get('consent')),
+    };
+    const errors = validateContactForm(values);
+    if (errors.consent && Object.keys(errors).length === 1) {
       setError('Please tick the box to agree that the school may store your details, then send again.');
       setStatus('failed');
       return;
     }
-
-    const [firstName, ...rest] = name.split(/\s+/);
-    // The existing contact endpoint has no subject or phone field, so both travel in the message body.
-    const messageBody = [subject && `Subject: ${subject}`, phone && `Phone: ${phone}`, message].filter(Boolean).join('\n\n');
+    const invalid = firstContactFormError(errors);
+    if (invalid) {
+      setError(invalid);
+      setStatus('failed');
+      return;
+    }
 
     setStatus('sending');
     setError('');
     try {
-      const response = await fetch('/api/proxy/contact-form-email', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(
-          buildContactFormPayload({
-            firstName: firstName || name,
-            lastName: rest.join(' ') || 'N/A',
-            messageBody,
-            senderEmail: email,
-          })
-        ),
-      });
-      if (!response.ok) throw new Error(`Request failed (${response.status})`);
+      const result = await submitContactForm(values);
+      if (!result.ok) throw new Error(`Send failed (${result.status}): ${result.detail}`);
       form.reset();
       setStatus('sent');
     } catch (cause) {
