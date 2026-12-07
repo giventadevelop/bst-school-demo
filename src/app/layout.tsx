@@ -27,23 +27,29 @@ import { buildClerkProfileInsert, decideClerkProfileIdentity } from "@/lib/clerk
 import { getSharedAdsensePublisherIdForMeta } from "@/lib/adsense/sharedPublisherId";
 
 /** Default tab / SEO titles; pages may override. BrowserTabTitle fills unique titles per route. */
+const BST_DESC = 'Admissions, academics, campus life, news and events from BST School.';
+const BST_OG_IMAGE = '/school/logo-bst-red-og.png';
+
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'https://www.bst-school-demo.com'),
   title: {
     default: 'Home | BST School',
     template: '%s | BST School',
   },
-  description: 'Admissions, academics, campus life, news and events from BST School.',
+  description: BST_DESC,
   applicationName: 'BST School',
   openGraph: {
     title: 'BST School',
-    description: 'Admissions, academics, campus life, news and events from BST School.',
+    description: BST_DESC,
     siteName: 'BST School',
     type: 'website',
+    images: [{ url: BST_OG_IMAGE, alt: 'BST School logo' }],
   },
   twitter: {
-    card: 'summary',
+    card: 'summary_large_image',
     title: 'BST School',
-    description: 'Admissions, academics, campus life, news and events from BST School.',
+    description: BST_DESC,
+    images: [BST_OG_IMAGE],
   },
   icons: {
     icon: [
