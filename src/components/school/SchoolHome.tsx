@@ -1,3 +1,4 @@
+import { eventPath } from '@adwiise/site-features/events';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { fetchSchoolHome } from '@/lib/school/schoolPublic';
@@ -149,7 +150,7 @@ export default async function SchoolHome() {
                           <b>{date ? date.getDate() : '–'}</b>
                           {date ? date.toLocaleDateString('en-IN', { month: 'short' }) : ''}
                         </time>
-                        <Link href={`/events/${event.id}`}>{event.title}</Link>
+                        <Link href={eventPath(event)}>{event.title}</Link>
                       </li>
                     );
                   })}
@@ -379,7 +380,7 @@ export default async function SchoolHome() {
                   const date = eventDate(event.startDate);
                   return (
                     <li key={event.id}>
-                      <Link href={`/events/${event.id}`}>
+                      <Link href={eventPath(event)}>
                         <time dateTime={event.startDate}>
                           {date ? date.getDate() : '–'}
                           {date && <small>{date.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })}</small>}

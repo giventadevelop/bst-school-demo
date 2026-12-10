@@ -1,5 +1,6 @@
 'use client';
 
+import { useResolvedEventId } from '@adwiise/site-features/events';
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
@@ -39,7 +40,7 @@ function toGoogleCalendarDate(date: string, time: string) {
 export default function EventDetailPage() {
 
   const params = useParams();
-  const eventId = params?.id;
+  const eventId = useResolvedEventId(params?.id as string | string[] | undefined);
   const [event, setEvent] = useState<EventDetailsDTO | null>(null);
   const [media, setMedia] = useState<EventMediaDTO[]>([]);
   const [featuredPerformers, setFeaturedPerformers] = useState<EventFeaturedPerformersDTO[]>([]);

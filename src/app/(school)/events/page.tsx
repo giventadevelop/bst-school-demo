@@ -1,3 +1,4 @@
+import { eventPath } from '@adwiise/site-features/events';
 import Link from 'next/link';
 import { searchSchoolPage } from '@/lib/school/schoolPublic';
 import { PUBLIC_EVENT_SEARCH_FIELDS } from '@/lib/publicTypeaheadSearch';
@@ -14,7 +15,7 @@ function EventList({ events }: { events: EventRow[] }) {
     <ul className="grid gap-3">
       {events.map((event, index) => (
         <li key={event.id}>
-          <Link href={`/events/${event.id}`} className={`row ${colourAt(index)}`}>
+          <Link href={eventPath(event)} className={`row ${colourAt(index)}`}>
             <DateBadge value={event.startDate} colour={colourAt(index)} />
             <span className="min-w-0">
               <h3 className="h5">{event.title}</h3>
