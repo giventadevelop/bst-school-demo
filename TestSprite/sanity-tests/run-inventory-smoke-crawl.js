@@ -36,6 +36,7 @@ import {
   loadAuthState,
   saveAuthState,
 } from './authenticate-playwright.js';
+import { runSchoolFeatureTests } from './run-school-feature-tests.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const AUTH_STATE_PATH = path.join(__dirname, '../admin-tests/.auth-state.json');
@@ -397,6 +398,19 @@ async function main() {
   tracker.write();
   const s = tracker.summary();
   if (s.fail > 0) process.exitCode = 1;
+
+  // School tenants: after the public crawl, run the deeper feature suite
+  // (content per page, search, paging, forms, checkout). Skip with --no-features.
+  const tenant = process.env.E2E_TENANT_ID || process.env.NEXT_PUBLIC_TENANT_ID || '';
+  const wantFeatures =
+    !process.argv.includes('--no-features') &&
+    (!kinds || kinds.includes('public')) &&
+    !exclude.includes('public') &&
+    (/school/i.test(tenant) || process.env.E2E_SCHOOL_FEATURES === '1');
+  if (wantFeatures) {
+    const f = await runSchoolFeatureTests({ baseUrl, seed: !process.argv.includes('--no-seed') });
+    if (f.fail > 0) process.exitCode = 1;
+  }
 }
 
 main().catch((err) => {

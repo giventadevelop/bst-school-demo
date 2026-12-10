@@ -91,6 +91,27 @@ export async function fetchSchoolResource<T>(path: string, query: Record<string,
   return page.items;
 }
 
+/** The backend caps a page at 100 rows. */
+const BACKEND_MAX_PAGE_SIZE = 100;
+
+/**
+ * Every row of a school list, walking backend pages of 100.
+ * Use this instead of a large `size` when a list can pass 100 rows (staff has 170+).
+ */
+export async function fetchSchoolResourceAll<T>(
+  path: string,
+  query: Record<string, string> = {},
+  maxPages = 20,
+): Promise<T[]> {
+  const all: T[] = [];
+  for (let page = 1; page <= maxPages; page += 1) {
+    const result = await fetchSchoolPage<T>(path, query, page, BACKEND_MAX_PAGE_SIZE);
+    all.push(...result.items);
+    if (result.items.length < BACKEND_MAX_PAGE_SIZE || all.length >= result.total) break;
+  }
+  return all;
+}
+
 export type SchoolPageResult<T> = {
   items: T[];
   total: number;

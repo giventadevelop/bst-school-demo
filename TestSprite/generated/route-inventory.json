@@ -1,11 +1,10 @@
 {
-  "generatedAt": "2026-08-16T17:54:38.008Z",
+  "generatedAt": "2026-12-10T15:23:20.818Z",
   "root": "src/app",
-  "totalPages": 990,
-  "totalUniqueRoutes": 990,
+  "totalPages": 910,
+  "totalUniqueRoutes": 910,
   "byKind": {
-    "public": 82,
-    "admin": 105,
+    "public": 107,
     "mosc": 264,
     "mosc-old": 233,
     "mosc-redesign": 306
@@ -16,851 +15,65 @@
       "kind": "public",
       "dynamic": false,
       "dynamicParams": [],
-      "sourceFile": "src/app/page.tsx"
+      "sourceFile": "src/app/(school)/page.tsx"
     },
     {
       "path": "/about",
       "kind": "public",
       "dynamic": false,
       "dynamicParams": [],
-      "sourceFile": "src/app/about/page.tsx"
+      "sourceFile": "src/app/(school)/about/page.tsx"
     },
     {
-      "path": "/admin",
-      "kind": "admin",
+      "path": "/about/principals-message",
+      "kind": "public",
       "dynamic": false,
       "dynamicParams": [],
-      "sourceFile": "src/app/admin/page.tsx"
+      "sourceFile": "src/app/(school)/about/principals-message/page.tsx"
     },
     {
-      "path": "/admin/bulk-email",
-      "kind": "admin",
+      "path": "/academics",
+      "kind": "public",
       "dynamic": false,
       "dynamicParams": [],
-      "sourceFile": "src/app/admin/bulk-email/page.tsx"
+      "sourceFile": "src/app/(school)/academics/page.tsx"
     },
     {
-      "path": "/admin/check-in-analytics",
-      "kind": "admin",
+      "path": "/achievements",
+      "kind": "public",
       "dynamic": false,
       "dynamicParams": [],
-      "sourceFile": "src/app/admin/check-in-analytics/page.tsx"
+      "sourceFile": "src/app/(school)/achievements/page.tsx"
     },
     {
-      "path": "/admin/communication",
-      "kind": "admin",
+      "path": "/activities",
+      "kind": "public",
       "dynamic": false,
       "dynamicParams": [],
-      "sourceFile": "src/app/admin/communication/page.tsx"
+      "sourceFile": "src/app/(school)/activities/page.tsx"
     },
     {
-      "path": "/admin/event-analytics",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/event-analytics/page.tsx"
-    },
-    {
-      "path": "/admin/event-contacts",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/event-contacts/page.tsx"
-    },
-    {
-      "path": "/admin/event-emails",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/event-emails/page.tsx"
-    },
-    {
-      "path": "/admin/event-featured-performers",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/event-featured-performers/page.tsx"
-    },
-    {
-      "path": "/admin/event-featured-performers/[id]",
-      "kind": "admin",
+      "path": "/activities/[slug]",
+      "kind": "public",
       "dynamic": true,
       "dynamicParams": [
-        "id"
+        "slug"
       ],
-      "sourceFile": "src/app/admin/event-featured-performers/[id]/page.tsx"
+      "sourceFile": "src/app/(school)/activities/[slug]/page.tsx"
     },
     {
-      "path": "/admin/event-program-directors",
-      "kind": "admin",
+      "path": "/admissions",
+      "kind": "public",
       "dynamic": false,
       "dynamicParams": [],
-      "sourceFile": "src/app/admin/event-program-directors/page.tsx"
+      "sourceFile": "src/app/(school)/admissions/page.tsx"
     },
     {
-      "path": "/admin/event-program-directors/[id]",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/event-program-directors/[id]/page.tsx"
-    },
-    {
-      "path": "/admin/event-sponsors",
-      "kind": "admin",
+      "path": "/affiliations",
+      "kind": "public",
       "dynamic": false,
       "dynamicParams": [],
-      "sourceFile": "src/app/admin/event-sponsors/page.tsx"
-    },
-    {
-      "path": "/admin/event-sponsors/[id]",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/event-sponsors/[id]/page.tsx"
-    },
-    {
-      "path": "/admin/events",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/events/page.tsx"
-    },
-    {
-      "path": "/admin/events-analytics",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/events-analytics/page.tsx"
-    },
-    {
-      "path": "/admin/events-analytics/[id]/contacts",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/events-analytics/[id]/contacts/page.tsx"
-    },
-    {
-      "path": "/admin/events-analytics/[id]/discount-codes/list",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/events-analytics/[id]/discount-codes/list/page.tsx"
-    },
-    {
-      "path": "/admin/events-analytics/[id]/edit",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/events-analytics/[id]/edit/page.tsx"
-    },
-    {
-      "path": "/admin/events-analytics/[id]/emails",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/events-analytics/[id]/emails/page.tsx"
-    },
-    {
-      "path": "/admin/events-analytics/[id]/media",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/events-analytics/[id]/media/page.tsx"
-    },
-    {
-      "path": "/admin/events-analytics/[id]/media/list",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/events-analytics/[id]/media/list/page.tsx"
-    },
-    {
-      "path": "/admin/events-analytics/[id]/performers",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/events-analytics/[id]/performers/page.tsx"
-    },
-    {
-      "path": "/admin/events-analytics/[id]/program-directors",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/events-analytics/[id]/program-directors/page.tsx"
-    },
-    {
-      "path": "/admin/events-analytics/[id]/sponsors",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/events-analytics/[id]/sponsors/page.tsx"
-    },
-    {
-      "path": "/admin/events-analytics/[id]/ticket-types/list",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/events-analytics/[id]/ticket-types/list/page.tsx"
-    },
-    {
-      "path": "/admin/events-analytics/[id]/tickets/list",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/events-analytics/[id]/tickets/list/page.tsx"
-    },
-    {
-      "path": "/admin/events/[id]",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/events/[id]/page.tsx"
-    },
-    {
-      "path": "/admin/events/[id]/competitions/[compId]/edit",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id",
-        "compId"
-      ],
-      "sourceFile": "src/app/admin/events/[id]/competitions/[compId]/edit/page.tsx"
-    },
-    {
-      "path": "/admin/events/[id]/competitions/days",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/events/[id]/competitions/days/page.tsx"
-    },
-    {
-      "path": "/admin/events/[id]/competitions/list",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/events/[id]/competitions/list/page.tsx"
-    },
-    {
-      "path": "/admin/events/[id]/competitions/list/new",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/events/[id]/competitions/list/new/page.tsx"
-    },
-    {
-      "path": "/admin/events/[id]/competitions/registrations",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/events/[id]/competitions/registrations/page.tsx"
-    },
-    {
-      "path": "/admin/events/[id]/competitions/results",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/events/[id]/competitions/results/page.tsx"
-    },
-    {
-      "path": "/admin/events/[id]/competitions/settings",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/events/[id]/competitions/settings/page.tsx"
-    },
-    {
-      "path": "/admin/events/[id]/contacts",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/events/[id]/contacts/page.tsx"
-    },
-    {
-      "path": "/admin/events/[id]/discount-codes/list",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/events/[id]/discount-codes/list/page.tsx"
-    },
-    {
-      "path": "/admin/events/[id]/edit",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/events/[id]/edit/page.tsx"
-    },
-    {
-      "path": "/admin/events/[id]/emails",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/events/[id]/emails/page.tsx"
-    },
-    {
-      "path": "/admin/events/[id]/focus-groups",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/events/[id]/focus-groups/page.tsx"
-    },
-    {
-      "path": "/admin/events/[id]/media",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/events/[id]/media/page.tsx"
-    },
-    {
-      "path": "/admin/events/[id]/media/list",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/events/[id]/media/list/page.tsx"
-    },
-    {
-      "path": "/admin/events/[id]/performers",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/events/[id]/performers/page.tsx"
-    },
-    {
-      "path": "/admin/events/[id]/program-directors",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/events/[id]/program-directors/page.tsx"
-    },
-    {
-      "path": "/admin/events/[id]/sponsors",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/events/[id]/sponsors/page.tsx"
-    },
-    {
-      "path": "/admin/events/[id]/ticket-types/list",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/events/[id]/ticket-types/list/page.tsx"
-    },
-    {
-      "path": "/admin/events/[id]/tickets/list",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/events/[id]/tickets/list/page.tsx"
-    },
-    {
-      "path": "/admin/events/dashboard",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/events/dashboard/page.tsx"
-    },
-    {
-      "path": "/admin/events/new",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/events/new/page.tsx"
-    },
-    {
-      "path": "/admin/events/registrations",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/events/registrations/page.tsx"
-    },
-    {
-      "path": "/admin/events/reports",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/events/reports/page.tsx"
-    },
-    {
-      "path": "/admin/events/settings",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/events/settings/page.tsx"
-    },
-    {
-      "path": "/admin/executive-committee",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/executive-committee/page.tsx"
-    },
-    {
-      "path": "/admin/focus-groups",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/focus-groups/page.tsx"
-    },
-    {
-      "path": "/admin/focus-groups/[id]/edit",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/focus-groups/[id]/edit/page.tsx"
-    },
-    {
-      "path": "/admin/focus-groups/[id]/events",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/focus-groups/[id]/events/page.tsx"
-    },
-    {
-      "path": "/admin/focus-groups/[id]/media",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/focus-groups/[id]/media/page.tsx"
-    },
-    {
-      "path": "/admin/focus-groups/[id]/members",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/focus-groups/[id]/members/page.tsx"
-    },
-    {
-      "path": "/admin/focus-groups/new",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/focus-groups/new/page.tsx"
-    },
-    {
-      "path": "/admin/gallery/albums",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/gallery/albums/page.tsx"
-    },
-    {
-      "path": "/admin/gallery/albums/[id]/edit",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/gallery/albums/[id]/edit/page.tsx"
-    },
-    {
-      "path": "/admin/gallery/albums/[id]/media",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/gallery/albums/[id]/media/page.tsx"
-    },
-    {
-      "path": "/admin/gas-station",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/gas-station/page.tsx"
-    },
-    {
-      "path": "/admin/gas-station/access",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/gas-station/access/page.tsx"
-    },
-    {
-      "path": "/admin/gas-station/billing",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/gas-station/billing/page.tsx"
-    },
-    {
-      "path": "/admin/gas-station/compare",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/gas-station/compare/page.tsx"
-    },
-    {
-      "path": "/admin/gas-station/integrations",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/gas-station/integrations/page.tsx"
-    },
-    {
-      "path": "/admin/gas-station/stations",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/gas-station/stations/page.tsx"
-    },
-    {
-      "path": "/admin/homepage-cache",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/homepage-cache/page.tsx"
-    },
-    {
-      "path": "/admin/manage-events",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/manage-events/page.tsx"
-    },
-    {
-      "path": "/admin/manage-usage",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/manage-usage/page.tsx"
-    },
-    {
-      "path": "/admin/manual-payments",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/manual-payments/page.tsx"
-    },
-    {
-      "path": "/admin/manual-payments/[id]",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/manual-payments/[id]/page.tsx"
-    },
-    {
-      "path": "/admin/media",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/media/page.tsx"
-    },
-    {
-      "path": "/admin/media/[id]/edit",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/media/[id]/edit/page.tsx"
-    },
-    {
-      "path": "/admin/membership/plans",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/membership/plans/page.tsx"
-    },
-    {
-      "path": "/admin/membership/subscriptions",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/membership/subscriptions/page.tsx"
-    },
-    {
-      "path": "/admin/newsletter-emails",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/newsletter-emails/page.tsx"
-    },
-    {
-      "path": "/admin/newsletter-emails/[id]",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/newsletter-emails/[id]/page.tsx"
-    },
-    {
-      "path": "/admin/official-document-categories",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/official-document-categories/page.tsx"
-    },
-    {
-      "path": "/admin/official-documents",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/official-documents/page.tsx"
-    },
-    {
-      "path": "/admin/polls",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/polls/page.tsx"
-    },
-    {
-      "path": "/admin/profile-site",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/profile-site/page.tsx"
-    },
-    {
-      "path": "/admin/promotion-emails",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/promotion-emails/page.tsx"
-    },
-    {
-      "path": "/admin/promotion-emails/[id]",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/promotion-emails/[id]/page.tsx"
-    },
-    {
-      "path": "/admin/qr-scanner",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/qr-scanner/page.tsx"
-    },
-    {
-      "path": "/admin/qrcode-scan/tickets/events/[eventId]/transactions/[transactionId]",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "eventId",
-        "transactionId"
-      ],
-      "sourceFile": "src/app/admin/qrcode-scan/tickets/events/[eventId]/transactions/[transactionId]/page.tsx"
-    },
-    {
-      "path": "/admin/sales-analytics",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/sales-analytics/page.tsx"
-    },
-    {
-      "path": "/admin/team-groups",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/team-groups/page.tsx"
-    },
-    {
-      "path": "/admin/team-members",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/team-members/page.tsx"
-    },
-    {
-      "path": "/admin/tenant-email-addresses",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/tenant-email-addresses/page.tsx"
-    },
-    {
-      "path": "/admin/tenant-management/organizations",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/tenant-management/organizations/page.tsx"
-    },
-    {
-      "path": "/admin/tenant-management/organizations/[id]",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/tenant-management/organizations/[id]/page.tsx"
-    },
-    {
-      "path": "/admin/tenant-management/organizations/[id]/edit",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/tenant-management/organizations/[id]/edit/page.tsx"
-    },
-    {
-      "path": "/admin/tenant-management/organizations/[id]/settings",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/tenant-management/organizations/[id]/settings/page.tsx"
-    },
-    {
-      "path": "/admin/tenant-management/organizations/new",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/tenant-management/organizations/new/page.tsx"
-    },
-    {
-      "path": "/admin/tenant-management/settings",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/tenant-management/settings/page.tsx"
-    },
-    {
-      "path": "/admin/tenant-management/settings/[id]",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/tenant-management/settings/[id]/page.tsx"
-    },
-    {
-      "path": "/admin/tenant-management/settings/[id]/edit",
-      "kind": "admin",
-      "dynamic": true,
-      "dynamicParams": [
-        "id"
-      ],
-      "sourceFile": "src/app/admin/tenant-management/settings/[id]/edit/page.tsx"
-    },
-    {
-      "path": "/admin/tenant-management/settings/new",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/tenant-management/settings/new/page.tsx"
-    },
-    {
-      "path": "/admin/tenant-management/test",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/tenant-management/test/page.tsx"
-    },
-    {
-      "path": "/admin/test-stripe",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/test-stripe/page.tsx"
-    },
-    {
-      "path": "/admin/test-stripe/success",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/test-stripe/success/page.tsx"
-    },
-    {
-      "path": "/admin/whatsapp-settings",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/whatsapp-settings/page.tsx"
-    },
-    {
-      "path": "/admin/whatsapp/bulk-messaging",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/whatsapp/bulk-messaging/page.tsx"
-    },
-    {
-      "path": "/admin/whatsapp/dashboard",
-      "kind": "admin",
-      "dynamic": false,
-      "dynamicParams": [],
-      "sourceFile": "src/app/admin/whatsapp/dashboard/page.tsx"
+      "sourceFile": "src/app/affiliations/page.tsx"
     },
     {
       "path": "/auth/callback",
@@ -895,7 +108,7 @@
       "kind": "public",
       "dynamic": false,
       "dynamicParams": [],
-      "sourceFile": "src/app/contact/page.tsx"
+      "sourceFile": "src/app/(school)/contact/page.tsx"
     },
     {
       "path": "/creator-analytics",
@@ -912,6 +125,22 @@
       "sourceFile": "src/app/dashboard/page.tsx"
     },
     {
+      "path": "/departments",
+      "kind": "public",
+      "dynamic": false,
+      "dynamicParams": [],
+      "sourceFile": "src/app/(school)/departments/page.tsx"
+    },
+    {
+      "path": "/departments/[slug]",
+      "kind": "public",
+      "dynamic": true,
+      "dynamicParams": [
+        "slug"
+      ],
+      "sourceFile": "src/app/(school)/departments/[slug]/page.tsx"
+    },
+    {
       "path": "/donate",
       "kind": "public",
       "dynamic": false,
@@ -923,7 +152,7 @@
       "kind": "public",
       "dynamic": false,
       "dynamicParams": [],
-      "sourceFile": "src/app/downloads/page.tsx"
+      "sourceFile": "src/app/(school)/downloads/page.tsx"
     },
     {
       "path": "/downloads/[id]",
@@ -932,7 +161,7 @@
       "dynamicParams": [
         "id"
       ],
-      "sourceFile": "src/app/downloads/[id]/page.tsx"
+      "sourceFile": "src/app/(school)/downloads/[id]/page.tsx"
     },
     {
       "path": "/event",
@@ -976,7 +205,7 @@
       "kind": "public",
       "dynamic": false,
       "dynamicParams": [],
-      "sourceFile": "src/app/events/page.tsx"
+      "sourceFile": "src/app/(school)/events/page.tsx"
     },
     {
       "path": "/events/[id]",
@@ -985,7 +214,7 @@
       "dynamicParams": [
         "id"
       ],
-      "sourceFile": "src/app/events/[id]/page.tsx"
+      "sourceFile": "src/app/(school)/events/[id]/page.tsx"
     },
     {
       "path": "/events/[id]/checkout",
@@ -1014,6 +243,15 @@
         "compId"
       ],
       "sourceFile": "src/app/events/[id]/competitions/[compId]/page.tsx"
+    },
+    {
+      "path": "/events/[id]/competitions/catalog",
+      "kind": "public",
+      "dynamic": true,
+      "dynamicParams": [
+        "id"
+      ],
+      "sourceFile": "src/app/events/[id]/competitions/catalog/page.tsx"
     },
     {
       "path": "/events/[id]/competitions/my-registrations",
@@ -1176,6 +414,29 @@
       "sourceFile": "src/app/examples/auth-usage/page.tsx"
     },
     {
+      "path": "/facilities",
+      "kind": "public",
+      "dynamic": false,
+      "dynamicParams": [],
+      "sourceFile": "src/app/(school)/facilities/page.tsx"
+    },
+    {
+      "path": "/facilities/[slug]",
+      "kind": "public",
+      "dynamic": true,
+      "dynamicParams": [
+        "slug"
+      ],
+      "sourceFile": "src/app/(school)/facilities/[slug]/page.tsx"
+    },
+    {
+      "path": "/family",
+      "kind": "public",
+      "dynamic": false,
+      "dynamicParams": [],
+      "sourceFile": "src/app/family/page.tsx"
+    },
+    {
       "path": "/focus-groups",
       "kind": "public",
       "dynamic": false,
@@ -1196,7 +457,16 @@
       "kind": "public",
       "dynamic": false,
       "dynamicParams": [],
-      "sourceFile": "src/app/gallery/page.tsx"
+      "sourceFile": "src/app/(school)/gallery/page.tsx"
+    },
+    {
+      "path": "/gallery/[id]",
+      "kind": "public",
+      "dynamic": true,
+      "dynamicParams": [
+        "id"
+      ],
+      "sourceFile": "src/app/(school)/gallery/[id]/page.tsx"
     },
     {
       "path": "/home-backup",
@@ -6966,7 +6236,25 @@
       "kind": "public",
       "dynamic": false,
       "dynamicParams": [],
-      "sourceFile": "src/app/news/page.tsx"
+      "sourceFile": "src/app/(school)/news/page.tsx"
+    },
+    {
+      "path": "/news/[slug]",
+      "kind": "public",
+      "dynamic": true,
+      "dynamicParams": [
+        "slug"
+      ],
+      "sourceFile": "src/app/(school)/news/[slug]/page.tsx"
+    },
+    {
+      "path": "/pages/[slug]",
+      "kind": "public",
+      "dynamic": true,
+      "dynamicParams": [
+        "slug"
+      ],
+      "sourceFile": "src/app/(school)/pages/[slug]/page.tsx"
     },
     {
       "path": "/philanthrop",
@@ -7020,6 +6308,13 @@
       "sourceFile": "src/app/profile/page.tsx"
     },
     {
+      "path": "/projects",
+      "kind": "public",
+      "dynamic": false,
+      "dynamicParams": [],
+      "sourceFile": "src/app/projects/page.tsx"
+    },
+    {
       "path": "/resubscribe-email",
       "kind": "public",
       "dynamic": false,
@@ -7027,11 +6322,36 @@
       "sourceFile": "src/app/resubscribe-email/page.tsx"
     },
     {
+      "path": "/school/[[...path]]",
+      "kind": "public",
+      "dynamic": true,
+      "dynamicParams": [
+        "path"
+      ],
+      "sourceFile": "src/app/school/[[...path]]/page.tsx"
+    },
+    {
       "path": "/scrollbar-demo",
       "kind": "public",
       "dynamic": false,
       "dynamicParams": [],
       "sourceFile": "src/app/scrollbar-demo/page.tsx"
+    },
+    {
+      "path": "/services",
+      "kind": "public",
+      "dynamic": false,
+      "dynamicParams": [],
+      "sourceFile": "src/app/services/page.tsx"
+    },
+    {
+      "path": "/services/[slug]",
+      "kind": "public",
+      "dynamic": true,
+      "dynamicParams": [
+        "slug"
+      ],
+      "sourceFile": "src/app/services/[slug]/page.tsx"
     },
     {
       "path": "/settings",
@@ -7094,6 +6414,34 @@
       "dynamic": false,
       "dynamicParams": [],
       "sourceFile": "src/app/sso-callback/page.tsx"
+    },
+    {
+      "path": "/staff",
+      "kind": "public",
+      "dynamic": false,
+      "dynamicParams": [],
+      "sourceFile": "src/app/(school)/staff/page.tsx"
+    },
+    {
+      "path": "/staff/administration",
+      "kind": "public",
+      "dynamic": false,
+      "dynamicParams": [],
+      "sourceFile": "src/app/(school)/staff/administration/page.tsx"
+    },
+    {
+      "path": "/staff/supporting-staff",
+      "kind": "public",
+      "dynamic": false,
+      "dynamicParams": [],
+      "sourceFile": "src/app/(school)/staff/supporting-staff/page.tsx"
+    },
+    {
+      "path": "/staff/teaching-kg",
+      "kind": "public",
+      "dynamic": false,
+      "dynamicParams": [],
+      "sourceFile": "src/app/(school)/staff/teaching-kg/page.tsx"
     },
     {
       "path": "/tasks",
@@ -7161,6 +6509,13 @@
       "dynamic": false,
       "dynamicParams": [],
       "sourceFile": "src/app/unsubscribe-email/page.tsx"
+    },
+    {
+      "path": "/videos",
+      "kind": "public",
+      "dynamic": false,
+      "dynamicParams": [],
+      "sourceFile": "src/app/(school)/videos/page.tsx"
     },
     {
       "path": "/writings/[slug]",

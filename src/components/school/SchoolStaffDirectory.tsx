@@ -1,4 +1,4 @@
-import { fetchSchoolResource, type SchoolStaffRecord } from '@/lib/school/schoolPublic';
+import { fetchSchoolResourceAll, type SchoolStaffRecord } from '@/lib/school/schoolPublic';
 import { matchesPublicSearchFields } from '@/lib/publicTypeaheadSearch';
 import { SchoolListSearch } from '@/components/school/SchoolListSearch';
 import { Container, EmptyState, PageBanner, PersonCard, SchoolPager, SCHOOL_PAGE_SIZE, TextLink, colourAt } from '@/components/school/ui';
@@ -31,10 +31,10 @@ export async function SchoolStaffDirectory({
   query?: string;
   pathname: string;
 }) {
-  const rows = await fetchSchoolResource<SchoolStaffRecord>('school-staff-members', {
+  const rows = await fetchSchoolResourceAll<SchoolStaffRecord>('school-staff-members', {
     sort: 'priorityOrder,asc',
     'isActive.equals': 'true',
-    size: '200',
+    ...(category ? { 'staffCategory.equals': category } : {}),
   });
   const directory = rows.filter((member) => {
     if (category && member.staffCategory !== category) return false;

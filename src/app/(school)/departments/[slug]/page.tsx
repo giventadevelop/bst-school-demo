@@ -1,10 +1,10 @@
 import { CollectionDetail, DEPARTMENTS } from '@/components/school/SchoolCollection';
 import { Container, PersonCard, colourAt } from '@/components/school/ui';
-import { fetchSchoolResource, type SchoolStaffRecord } from '@/lib/school/schoolPublic';
+import { fetchSchoolResourceAll, type SchoolStaffRecord } from '@/lib/school/schoolPublic';
 
 export default async function SchoolDepartmentPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const staff = await fetchSchoolResource<SchoolStaffRecord>('school-staff-members', {
+  const staff = await fetchSchoolResourceAll<SchoolStaffRecord>('school-staff-members', {
     sort: 'priorityOrder,asc',
     'isActive.equals': 'true',
   });
